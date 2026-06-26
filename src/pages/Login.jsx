@@ -1,12 +1,12 @@
-import React from 'react'
-import { useState, useContext } from "react";
+import React from "react";
+import { useRef, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
 function Login() {
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const emailRef = useRef();
+  const passwordRef = useRef();
 
   const { login } = useContext(AuthContext);
 
@@ -15,6 +15,12 @@ function Login() {
   const handleSubmit = (e) => {
 
     e.preventDefault();
+
+    const email = emailRef.current.value;
+    const password = passwordRef.current.value;
+
+    console.log(email);
+    console.log(password);
 
     login(email);
 
@@ -37,8 +43,7 @@ function Login() {
         <input
           type="email"
           placeholder="Enter Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          ref={emailRef}
           className="border p-2 w-full mb-4 rounded"
           required
         />
@@ -46,8 +51,7 @@ function Login() {
         <input
           type="password"
           placeholder="Enter Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          ref={passwordRef}
           className="border p-2 w-full mb-4 rounded"
           required
         />

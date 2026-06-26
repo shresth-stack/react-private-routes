@@ -10,9 +10,7 @@ import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 
 function App() {
-
   return (
-
     <>
       <Navbar />
 
@@ -21,10 +19,9 @@ function App() {
         {/* Public Routes */}
 
         <Route path="/" element={<Home />} />
-
         <Route path="/login" element={<Login />} />
 
-        {/* Protected Route */}
+        {/* Protected Routes */}
 
         <Route
           path="/dashboard"
@@ -33,18 +30,28 @@ function App() {
               <Dashboard />
             </PrivateRoute>
           }
-        >
+        />
 
-          <Route path="profile" element={<Profile />} />
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <Profile />
+            </PrivateRoute>
+          }
+        />
 
-          <Route path="settings" element={<Settings />} />
-
-        </Route>
+        <Route
+          path="/settings"
+          element={
+            <PrivateRoute>
+              <Settings />
+            </PrivateRoute>
+          }
+        />
 
       </Routes>
-
     </>
-
   );
 }
 
